@@ -6,7 +6,7 @@ No build step or backend is required. Task completion, assignee overrides, and a
 
 ## Features
 
-- 38 pre-seeded tasks grouped across 8 areas (`キッチン`, `浴室`, `トイレ・洗面`, `リビング・ダイニング`, `寝室`, `各自デスク`, `ベランダ・窓`, `玄関・廊下`)
+- 65 pre-seeded tasks grouped across 9 areas (`キッチン`, `浴室`, `トイレ・洗面`, `リビング・ダイニング`, `寝室`, `各自デスク`, `ベランダ・窓`, `玄関・廊下`, `メンテ・年末整理`)
 - Overall progress bar plus per-assignee completion counts (`ゆーじ`, `ち`, `ふたり`)
 - One-tap assignee switching on every task row
 - Filters by assignee, area, and incomplete-only status
