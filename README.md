@@ -24,21 +24,11 @@ Then open <http://localhost:8000>.
 
 ## Deployment
 
-### Cloudflare Pages (recommended for private repositories)
+Deployed automatically to GitHub Pages on every push to `main` via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml):
 
-Because `bono-bono-bono-bono` is on the GitHub Free plan, GitHub Pages is not available for private repositories. Deploy directly with Cloudflare Pages (matching `hikkosi`):
+- Live URL: <https://bono-bono-bono-bono.github.io/oosouji/>
 
-1. Connect `bono-bono-bono-bono/oosouji` in Cloudflare Pages.
-2. Leave the **Build command** empty.
-3. Set the **Build output directory** to `/` (or `.`).
-
-### GitHub Pages
-
-A workflow is included at [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). If the repository is made public or the organization upgrades to GitHub Team/Pro:
-
-1. Open **Settings → Pages**.
-2. Set **Source** to **GitHub Actions**.
-3. Run the workflow manually from the **Actions** tab (and optionally re-enable the `push` trigger in the workflow).
+You can also trigger a deployment manually from the **Actions** tab.
 
 ## Project Structure
 
