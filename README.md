@@ -38,7 +38,7 @@ A workflow is included at [`.github/workflows/deploy-pages.yml`](.github/workflo
 
 1. Open **Settings → Pages**.
 2. Set **Source** to **GitHub Actions**.
-3. Push to `main` or run the workflow manually.
+3. Run the workflow manually from the **Actions** tab (and optionally re-enable the `push` trigger in the workflow).
 
 ## Project Structure
 
