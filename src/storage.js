@@ -1,4 +1,22 @@
 const STORAGE_KEY = "oosouji.state.v1";
+const THEME_KEY = "oosouji.theme";
+
+export function loadTheme() {
+  try {
+    const theme = window.localStorage.getItem(THEME_KEY);
+    return theme === "light" || theme === "dark" ? theme : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveTheme(theme) {
+  try {
+    window.localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    return;
+  }
+}
 
 export function loadState(defaultState) {
   try {

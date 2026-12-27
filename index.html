@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>大掃除タスク管理</title>
     <meta name="description" content="2LDK向け・年末大掃除チェックリスト" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const theme = localStorage.getItem("oosouji.theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -16,6 +25,9 @@
             <h1>大掃除タスク管理</h1>
           </div>
           <div class="header-actions">
+            <button type="button" id="theme-toggle" class="ghost-button" aria-label="テーマ切り替え">
+              ダーク
+            </button>
             <button type="button" id="reset-progress" class="ghost-button">
               チェックを戻す
             </button>

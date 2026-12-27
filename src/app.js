@@ -1,5 +1,5 @@
 import { AREAS, ASSIGNEES } from "./tasks.js";
-import { createDefaultState, loadState, saveState } from "./storage.js";
+import { createDefaultState, loadState, loadTheme, saveState, saveTheme } from "./storage.js";
 import {
   countByFilter,
   filterTasks,
@@ -17,13 +17,16 @@ const elements = {
   areaFilters: document.getElementById("area-filters"),
   incompleteOnly: document.getElementById("incomplete-only"),
   taskList: document.getElementById("task-list"),
+  themeToggle: document.getElementById("theme-toggle"),
   resetProgress: document.getElementById("reset-progress"),
   resetAll: document.getElementById("reset-all"),
 };
 
+const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 let state = loadState(createDefaultState());
 
 export function startApp() {
+  applyTheme(loadTheme());
   bindStaticEvents();
   render();
 }
@@ -35,6 +38,14 @@ function setState(nextState) {
 }
 
 function bindStaticEvents() {
+  elements.themeToggle.addEventListener("click", () => {
+    const nextTheme = isDarkModeActive() ? "light" : "dark";
+    saveTheme(nextTheme);
+    applyTheme(nextTheme);
+  });
+  darkSchemeQuery.addEventListener("change", () => {
+    if (!loadTheme()) updateThemeToggleLabel();
+  });
   elements.incompleteOnly.addEventListener("change", (event) => {
     setState(updateFilters(state, { incompleteOnly: event.target.checked }));
   });
@@ -174,6 +185,29 @@ function buildAssigneeSwitch(task) {
   });
   group.replaceChildren(...buttons);
   return group;
+}
+
+function applyTheme(theme) {
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+  updateThemeToggleLabel();
+}
+
+function isDarkModeActive() {
+  const explicit = document.documentElement.dataset.theme;
+  return explicit ? explicit === "dark" : darkSchemeQuery.matches;
+}
+
+function updateThemeToggleLabel() {
+  const isDark = isDarkModeActive();
+  elements.themeToggle.textContent = isDark ? "ライト" : "ダーク";
+  elements.themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "ライトモードに切り替え" : "ダークモードに切り替え",
+  );
 }
 
 function escapeHtml(value) {
