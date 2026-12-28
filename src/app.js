@@ -1,9 +1,10 @@
-import { AREAS, ASSIGNEES } from "./tasks.js";
+import { AREAS, ASSIGNEES, PHASES } from "./tasks.js";
 import { createDefaultState, loadState, loadTheme, saveState, saveTheme } from "./storage.js";
 import {
   countByFilter,
   filterTasks,
   groupTasksByArea,
+  groupTasksByPhase,
   hydrateTasks,
   summarizeProgress,
   toggleCompleted,
@@ -14,6 +15,7 @@ import {
 const elements = {
   summary: document.getElementById("summary"),
   assigneeFilters: document.getElementById("assignee-filters"),
+  phaseFilters: document.getElementById("phase-filters"),
   areaFilters: document.getElementById("area-filters"),
   incompleteOnly: document.getElementById("incomplete-only"),
   taskList: document.getElementById("task-list"),
@@ -65,8 +67,9 @@ function render() {
   elements.incompleteOnly.checked = Boolean(state.filters.incompleteOnly);
   renderSummary(summarizeProgress(allTasks));
   renderFilterPills(elements.assigneeFilters, "assignee", ASSIGNEES, allTasks);
+  renderFilterPills(elements.phaseFilters, "phase", PHASES, allTasks);
   renderFilterPills(elements.areaFilters, "area", AREAS, allTasks);
-  renderTaskGroups(groupTasksByArea(visibleTasks), allTasks);
+  renderTaskGroups(groupTasksByPhase(visibleTasks), allTasks);
 }
 
 function renderSummary(summary) {
@@ -118,27 +121,38 @@ function renderTaskGroups(groups, allTasks) {
     elements.taskList.replaceChildren(empty);
     return;
   }
-  const sections = groups.map((group) => buildAreaSection(group, allTasks));
+  const sections = groups.map((group) => buildPhaseSection(group, allTasks));
   elements.taskList.replaceChildren(...sections);
 }
 
-function buildAreaSection(group, allTasks) {
-  const areaTasks = allTasks.filter((task) => task.area === group.id);
-  const doneCount = areaTasks.filter((task) => task.completed).length;
-  const isComplete = doneCount === areaTasks.length;
+function buildPhaseSection(group, allTasks) {
+  const phaseTasks = allTasks.filter((task) => task.phase === group.id);
+  const doneCount = phaseTasks.filter((task) => task.completed).length;
+  const isComplete = doneCount === phaseTasks.length;
   const section = document.createElement("section");
-  section.className = "area-card";
+  section.className = "phase-card";
   section.innerHTML = `
-    <div class="area-header">
-      <h2 class="area-title">${escapeHtml(group.label)}</h2>
-      <span class="area-progress${isComplete ? " is-complete" : ""}">${doneCount} / ${areaTasks.length}</span>
+    <div class="phase-header">
+      <div>
+        <h2 class="phase-title"><span class="phase-step">STEP ${group.step}</span>${escapeHtml(group.label)}</h2>
+        <p class="phase-description">${escapeHtml(group.description)}</p>
+      </div>
+      <span class="phase-progress${isComplete ? " is-complete" : ""}">${doneCount} / ${phaseTasks.length}</span>
     </div>
   `;
+  section.append(...groupTasksByArea(group.tasks).map(buildAreaGroup));
+  return section;
+}
+
+function buildAreaGroup(area) {
+  const group = document.createElement("div");
+  group.className = "area-group";
+  group.innerHTML = `<h3 class="area-title">${escapeHtml(area.label)}</h3>`;
   const list = document.createElement("ul");
   list.className = "area-list";
-  list.replaceChildren(...group.tasks.map(buildTaskRow));
-  section.append(list);
-  return section;
+  list.replaceChildren(...area.tasks.map(buildTaskRow));
+  group.append(list);
+  return group;
 }
 
 function buildTaskRow(task) {

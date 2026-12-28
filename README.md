@@ -6,10 +6,11 @@ No build step or backend is required. Task completion, assignee overrides, and a
 
 ## Features
 
-- 65 pre-seeded tasks grouped across 9 areas (`キッチン`, `浴室`, `トイレ・洗面`, `リビング・ダイニング`, `寝室`, `各自デスク`, `ベランダ・窓`, `玄関・廊下`, `メンテ・年末整理`)
+- 84 pre-seeded tasks organized into 5 ordered steps (`しまう` → `捨てる・整理` → `ホコリを落とす` → `洗う・磨く` → `床・仕上げ`)
+- Tasks within each step are grouped across 9 areas (`キッチン`, `浴室`, `トイレ・洗面`, `リビング・ダイニング`, `寝室`, `各自デスク`, `ベランダ・窓`, `玄関・廊下`, `メンテ・年末整理`)
 - Overall progress bar plus per-assignee completion counts (`ゆーじ`, `ち`, `ふたり`)
 - One-tap assignee switching on every task row
-- Filters by assignee, area, and incomplete-only status
+- Filters by assignee, step, area, and incomplete-only status
 - Automatic `localStorage` persistence with confirmation dialogs for resetting progress or defaults
 
 ## Local Preview
@@ -47,4 +48,4 @@ You can also trigger a deployment manually from the **Actions** tab.
 ## Notes
 
 - Data is saved per browser and device (`localStorage` key: `oosouji.state.v1`). It is not synced automatically across phones or browsers.
-- Edit `src/tasks.js` to customize the default checklist items or assignees.
+- Edit `src/tasks.js` to customize the default checklist items, steps, or assignees.

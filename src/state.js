@@ -1,4 +1,4 @@
-import { AREAS, ASSIGNEES, INITIAL_TASKS } from "./tasks.js";
+import { AREAS, ASSIGNEES, INITIAL_TASKS, PHASES } from "./tasks.js";
 
 export function hydrateTasks(state) {
   const completedSet = new Set(state.completedIds);
@@ -13,10 +13,19 @@ export function hydrateTasks(state) {
 export function filterTasks(tasks, filters) {
   return tasks.filter((task) => {
     const matchesAssignee = filters.assignee === "all" || task.assignee === filters.assignee;
+    const matchesPhase = filters.phase === "all" || task.phase === filters.phase;
     const matchesArea = filters.area === "all" || task.area === filters.area;
     const matchesCompletion = !filters.incompleteOnly || !task.completed;
-    return matchesAssignee && matchesArea && matchesCompletion;
+    return matchesAssignee && matchesPhase && matchesArea && matchesCompletion;
   });
+}
+
+export function groupTasksByPhase(tasks) {
+  return PHASES.map((phase, index) => ({
+    ...phase,
+    step: index + 1,
+    tasks: tasks.filter((task) => task.phase === phase.id),
+  })).filter((group) => group.tasks.length > 0);
 }
 
 export function groupTasksByArea(tasks) {

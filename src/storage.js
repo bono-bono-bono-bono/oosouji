@@ -50,6 +50,7 @@ export function createDefaultState() {
     assignees: {},
     filters: {
       assignee: "all",
+      phase: "all",
       area: "all",
       incompleteOnly: false,
     },

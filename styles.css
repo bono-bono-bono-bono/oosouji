@@ -266,7 +266,7 @@ h1 {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
-  min-width: 44px;
+  min-width: 56px;
 }
 
 .pill-row {
@@ -329,7 +329,7 @@ h1 {
   gap: 16px;
 }
 
-.area-card {
+.phase-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -337,30 +337,57 @@ h1 {
   box-shadow: var(--shadow);
 }
 
-.area-header {
+.phase-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 13px 18px;
   background: var(--surface-muted);
   border-bottom: 1px solid var(--border);
 }
 
-.area-title {
+.phase-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
-.area-progress {
+.phase-step {
+  margin-right: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.phase-description {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.phase-progress {
+  white-space: nowrap;
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   font-weight: 600;
 }
 
-.area-progress.is-complete {
+.phase-progress.is-complete {
   color: var(--accent);
+}
+
+.area-group + .area-group {
+  border-top: 1px solid var(--border);
+}
+
+.area-title {
+  margin: 0;
+  padding: 12px 18px 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .area-list {
