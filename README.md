@@ -6,7 +6,7 @@ No build step or backend is required. Task completion, assignee overrides, and a
 
 ## Features
 
-- 84 pre-seeded tasks organized into 5 ordered steps (`しまう` → `捨てる・整理` → `ホコリを落とす` → `洗う・磨く` → `床・仕上げ`)
+- 88 pre-seeded tasks organized into 5 ordered steps (`しまう` → `捨てる・整理` → `ホコリを落とす` → `洗う・磨く` → `床・仕上げ`)
 - Tasks within each step are grouped across 9 areas (`キッチン`, `浴室`, `トイレ・洗面`, `リビング・ダイニング`, `寝室`, `各自デスク`, `ベランダ・窓`, `玄関・廊下`, `メンテ・年末整理`)
 - Overall progress bar plus per-assignee completion counts (`ゆーじ`, `ち`, `ふたり`)
 - One-tap assignee switching on every task row
